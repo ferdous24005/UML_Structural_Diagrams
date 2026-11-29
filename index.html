@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UML Structural Diagrams | MBSTU ICT</title>
+  <meta name="description" content="Interactive learning platform for UML Class, Deployment and Object diagrams.">
+  <link rel="stylesheet" href="style.css">
+  <!-- Mermaid.js (CDN). Falls back to ./lib/mermaid.min.js if the CDN is unreachable. -->
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@10.9.1/dist/mermaid.min.js"></script>
+  <script>window.mermaid || document.write('<script src="lib/mermaid.min.js"><\/script>');</script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container">
+    <p class="eyebrow">Department of ICT &middot; Mawlana Bhashani Science and Technology University (MBSTU)</p>
+    <h1>UML Structural Diagrams</h1>
+    <p class="subtitle">Software Engineering &amp; System Design</p>
+  </div>
+</header>
+
+<nav class="tabs-bar" aria-label="Diagram topics">
+  <div class="container tabs" role="tablist">
+    <button class="tab active" role="tab" id="t-class" aria-controls="tab-class" aria-selected="true" data-tab="class">Class Diagram</button>
+    <button class="tab" role="tab" id="t-deployment" aria-controls="tab-deployment" aria-selected="false" data-tab="deployment">Deployment Diagram</button>
+    <button class="tab" role="tab" id="t-object" aria-controls="tab-object" aria-selected="false" data-tab="object">Object Diagram</button>
+  </div>
+</nav>
+
+<main class="container">
+
+<!-- ====================================================== CLASS DIAGRAM ====================================================== -->
+<section id="tab-class" class="tab-panel active" role="tabpanel" aria-labelledby="t-class">
+  <div class="panel-tools">
+    <button class="btn-small" data-expand="all">Expand all</button>
+    <button class="btn-small" data-expand="none">Collapse all</button>
+  </div>
+
+  <details class="panel" open>
+    <summary>📖 Theory <span class="hint">What is a Class Diagram?</span></summary>
+    <div class="panel-body">
+      <h3>What is a Class Diagram?</h3>
+      <p>A <strong>UML Class Diagram</strong> is a <em>static structural</em> diagram that shows the classes of a system, the <strong>attributes</strong> and <strong>operations</strong> inside each class, and the <strong>relationships</strong> between classes.</p>
+      <p><strong>Purpose:</strong> it is the blueprint of an object-oriented program. Before writing code, developers use it to decide which classes are needed, what data each class stores, what each class can do, and how classes are connected.</p>
+      <p><strong>Role in object-oriented design:</strong> it connects <em>analysis</em> (real-world concepts such as Customer or Order) with <em>implementation</em> (classes in Java, C++, Python, C#). Most class boxes translate almost one-to-one into code.</p>
+      <div class="callout">💡 <strong>Remember:</strong> a class diagram describes the <em>types</em> (blueprints), never the individual objects. Individual objects belong to the Object Diagram.</div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>⚙ How It Works <span class="hint">Components, visibility, relationships, multiplicity</span></summary>
+    <div class="panel-body">
+      <h3>Step by step</h3>
+      <ol class="steps">
+        <li><strong>Draw each class</strong> as a rectangle with three compartments: name, attributes, operations.</li>
+        <li><strong>List attributes</strong> as <code>visibility name : Type</code>.</li>
+        <li><strong>List operations</strong> as <code>visibility name(parameters) : ReturnType</code>.</li>
+        <li><strong>Mark visibility</strong> with <code>+</code>, <code>-</code> or <code>#</code>.</li>
+        <li><strong>Connect classes</strong> with the correct relationship line.</li>
+        <li><strong>Add multiplicity</strong> at both ends of each relationship (and, optionally, a role or association name).</li>
+      </ol>
+
+      <h3>1. Class name, attributes and methods</h3>
+      <div class="split">
+        <div class="class-box" aria-label="Example class box">
+          <div class="cb-name">Student</div>
+          <div class="cb-attrs">- name : String<br>- studentId : int<br># cgpa : double</div>
+          <div class="cb-ops">+ enroll(c : Course) : void<br>+ getCgpa() : double</div>
+        </div>
+        <ul class="plain">
+          <li><strong>Top – Class name:</strong> bold, centred (abstract classes in <em>italics</em> or with <code>&laquo;abstract&raquo;</code>).</li>
+          <li><strong>Middle – Attributes:</strong> the data (state) every object of the class holds.</li>
+          <li><strong>Bottom – Methods / Operations:</strong> the behaviour the class offers.</li>
+        </ul>
+      </div>
+
+      <h3>2. Visibility symbols</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Symbol</th><th>Meaning</th><th>Who can access it?</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td class="mono big">+</td><td>Public</td><td>Any other class</td><td><code>+ getName() : String</code></td></tr>
+            <tr><td class="mono big">-</td><td>Private</td><td>Only the class itself</td><td><code>- password : String</code></td></tr>
+            <tr><td class="mono big">#</td><td>Protected</td><td>The class and its subclasses</td><td><code># email : String</code></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. Relationships</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Relationship</th><th>Notation</th><th>Meaning</th><th>Simple example</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Association</strong></td><td><span class="sym" data-sym="assoc"></span></td><td>Two classes know about or use each other.</td><td>A Student <em>enrolls in</em> a Course.</td></tr>
+            <tr><td><strong>Aggregation</strong></td><td><span class="sym" data-sym="agg"></span></td><td>"Has-a" (weak whole–part). The part can exist without the whole.</td><td>A Department <em>has</em> Teachers; if the department closes, teachers still exist.</td></tr>
+            <tr><td><strong>Composition</strong></td><td><span class="sym" data-sym="comp"></span></td><td>"Owns-a" (strong whole–part). The part cannot exist without the whole.</td><td>An Order <em>contains</em> OrderItems; delete the order and its items disappear.</td></tr>
+            <tr><td><strong>Inheritance / Generalization</strong></td><td><span class="sym" data-sym="inh"></span></td><td>"Is-a". The subclass reuses and extends the superclass.</td><td>A Student <em>is a</em> Person.</td></tr>
+            <tr><td><strong>Dependency</strong></td><td><span class="sym" data-sym="dep"></span></td><td>One class uses another temporarily (parameter, local variable). A change in the used class may affect the user.</td><td>ResultPrinter <em>uses</em> Student to print a report.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">The diamond or triangle is always drawn at the <strong>whole / parent</strong> end of the line.</p>
+
+      <h3>4. Multiplicity</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Notation</th><th>Meaning</th><th>Example</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">1</td><td>Exactly one</td><td>An Order belongs to exactly <code>1</code> Customer.</td></tr>
+            <tr><td class="mono">0..1</td><td>Zero or one (optional)</td><td>An Order has <code>0..1</code> Payment (not paid yet = 0).</td></tr>
+            <tr><td class="mono">1..*</td><td>One or more</td><td>An Order contains <code>1..*</code> OrderItems.</td></tr>
+            <tr><td class="mono">0..*</td><td>Zero or more (also written <code>*</code>)</td><td>A Customer may place <code>0..*</code> Orders.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>📊 Advantages &amp; Limitations</summary>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="adv">✅ Advantages</th><th class="lim">⚠ Limitations</th></tr></thead>
+          <tbody><tr>
+            <td><ul>
+              <li>Provides a clear architectural overview.</li>
+              <li>Helps understand relationships between classes.</li>
+              <li>Supports object-oriented programming.</li>
+              <li>Improves communication among developers.</li>
+            </ul></td>
+            <td><ul>
+              <li>Does not show runtime behavior.</li>
+              <li>Large diagrams can become complicated.</li>
+              <li>Requires maintenance when code changes.</li>
+            </ul></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>🧩 Diagram Visualization <span class="hint">University model – all five relationships</span></summary>
+    <div class="panel-body">
+      <p>This diagram uses a small university model so that you can see <strong>every relationship type</strong> in one picture.</p>
+      <div class="viewer" data-title="class-diagram-university">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Class Diagram – University</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" title="Zoom out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" title="Reset zoom" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" title="Zoom in" aria-label="Zoom in">+</button>
+            <button data-fs title="Full screen" aria-label="Full screen">⛶</button>
+            <button data-src title="Show diagram source">&lt;/&gt;</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target"><div class="mermaid" data-src-id="univ"></div></div></div>
+        <pre class="src-view" hidden></pre>
+      </div>
+      <h4>How to read it</h4>
+      <ul>
+        <li><strong>Person ◁— Student / Teacher:</strong> inheritance. Person is abstract (<code>&laquo;abstract&raquo;</code>).</li>
+        <li><strong>University ◆— Department:</strong> composition. A University has 1 or more Departments, and a Department belongs to exactly 1 University.</li>
+        <li><strong>Department ◇— Teacher:</strong> aggregation. A Department has 0 or more Teachers.</li>
+        <li><strong>Student — Course:</strong> association. A Student enrolls in 1 or more Courses; a Course has 0 or more Students.</li>
+        <li><strong>ResultPrinter ┄▷ Student:</strong> dependency (dashed). ResultPrinter only uses Student temporarily.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>🌍 Real-Life Example <span class="hint">Online Bookstore Management System</span></summary>
+    <div class="panel-body">
+      <h3>Online Bookstore Management System</h3>
+      <p>An online bookstore lets customers browse books, place orders and pay by card or mobile wallet.</p>
+      <div class="viewer" data-title="class-diagram-bookstore">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Class Diagram – Online Bookstore</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+            <button data-fs aria-label="Full screen">⛶</button>
+            <button data-src title="Show diagram source">&lt;/&gt;</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target"><div class="mermaid" data-src-id="books"></div></div></div>
+        <pre class="src-view" hidden></pre>
+      </div>
+
+      <h4>The classes</h4>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Class</th><th>Responsibility</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Customer</strong></td><td>Stores account details and places orders.</td></tr>
+            <tr><td><strong>Order</strong></td><td>One purchase: date, status and the total price.</td></tr>
+            <tr><td><strong>OrderItem</strong></td><td>One line of an order: a book, the quantity and the unit price at purchase time.</td></tr>
+            <tr><td><strong>Book</strong></td><td>A product in the catalogue (ISBN, title, author, price).</td></tr>
+            <tr><td><strong>Payment</strong></td><td>Abstract parent that holds the common payment data and the <code>processPayment()</code> operation.</td></tr>
+            <tr><td><strong>CardPayment</strong>, <strong>WalletPayment</strong></td><td>Concrete payment types; each implements <code>processPayment()</code> in its own way.</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h4>The relationships</h4>
+      <ul>
+        <li><strong>Association + multiplicity – Customer "1" → "0..*" Order:</strong> one customer can place many orders (even none), but each order belongs to exactly one customer.</li>
+        <li><strong>Composition – Order "1" ◆— "1..*" OrderItem:</strong> an order must contain at least one item, and items have no meaning without their order. Deleting the order deletes its items.</li>
+        <li><strong>Association – OrderItem "0..*" → "1" Book:</strong> many order items can refer to the same book. The book stays in the catalogue even when an order is deleted.</li>
+        <li><strong>Association – Order "1" → "0..1" Payment:</strong> an order is paid at most once (0 while still unpaid).</li>
+        <li><strong>Inheritance – Payment ◁— CardPayment / WalletPayment:</strong> both are kinds of Payment and inherit <code>amount</code> and <code>paidOn</code>.</li>
+      </ul>
+
+      <h4>How the classes interact</h4>
+      <ol class="steps">
+        <li>The <strong>Customer</strong> calls <code>placeOrder()</code>, which creates an <strong>Order</strong>.</li>
+        <li>For every book chosen, <code>addItem(book, qty)</code> creates an <strong>OrderItem</strong> that points to a <strong>Book</strong>.</li>
+        <li><code>calculateTotal()</code> adds up every <code>getSubtotal()</code> (quantity × unit price).</li>
+        <li>The customer pays, creating a <strong>CardPayment</strong> or a <strong>WalletPayment</strong>. The same call <code>processPayment()</code> works for both: this is <em>polymorphism</em>.</li>
+      </ol>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================== DEPLOYMENT DIAGRAM ====================================================== -->
+<section id="tab-deployment" class="tab-panel" role="tabpanel" aria-labelledby="t-deployment" hidden>
+  <div class="panel-tools">
+    <button class="btn-small" data-expand="all">Expand all</button>
+    <button class="btn-small" data-expand="none">Collapse all</button>
+  </div>
+
+  <details class="panel" open>
+    <summary>📖 Theory <span class="hint">What is a Deployment Diagram?</span></summary>
+    <div class="panel-body">
+      <h3>What is a Deployment Diagram?</h3>
+      <p>A <strong>UML Deployment Diagram</strong> is a static structural diagram that models the <strong>physical or virtual infrastructure</strong> on which a software system runs. It shows <em>where</em> each piece of software is installed and <em>how</em> the machines communicate.</p>
+      <p><strong>Purpose:</strong> to answer questions such as "Which server runs the application?", "Where is the database?" and "Which protocol connects them?". The physical machines can be real hardware, virtual machines, containers or cloud services.</p>
+      <div class="callout">💡 <strong>Key idea:</strong> software <em>artifacts</em> (files) are <em>deployed onto</em> <em>nodes</em> (hardware or execution environments).</div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>⚙ How It Works <span class="hint">Nodes, artifacts, paths, protocols</span></summary>
+    <div class="panel-body">
+      <h3>Step by step</h3>
+      <ol class="steps">
+        <li><strong>Identify the nodes</strong> (devices and servers) the system needs.</li>
+        <li><strong>Identify the execution environments</strong> that run inside each node (browser, Tomcat, Docker, DBMS …).</li>
+        <li><strong>List the artifacts</strong> produced by development (<code>.war</code>, <code>.jar</code>, <code>.apk</code>, <code>.sql</code>, config files).</li>
+        <li><strong>Deploy artifacts</strong> by nesting them inside a node or by drawing a dashed <code>&laquo;deploy&raquo;</code> arrow.</li>
+        <li><strong>Connect nodes</strong> with communication paths (solid lines).</li>
+        <li><strong>Label each path</strong> with its protocol such as HTTPS or JDBC.</li>
+      </ol>
+
+      <h3>Components</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Notation</th><th>Meaning</th><th>Examples</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Node</strong></td><td>3-D box</td><td>Any computational resource that can host software.</td><td>Server, VM, cloud instance</td></tr>
+            <tr><td><strong>Device Node</strong></td><td>3-D box, <code>&laquo;device&raquo;</code></td><td>A physical hardware device.</td><td>Smartphone, laptop, database server machine</td></tr>
+            <tr><td><strong>Execution Environment</strong></td><td>3-D box, <code>&laquo;execution environment&raquo;</code></td><td>Software platform that hosts and runs artifacts.</td><td>Browser, Apache Tomcat, JVM, Docker container, PostgreSQL</td></tr>
+            <tr><td><strong>Artifact</strong></td><td>Box with page icon, <code>&laquo;artifact&raquo;</code></td><td>A physical file produced by development.</td><td><code>shop.war</code>, <code>app.apk</code>, <code>schema.sql</code></td></tr>
+            <tr><td><strong>Communication Path</strong></td><td>Solid line</td><td>A link over which nodes exchange data.</td><td>Client ↔ Server</td></tr>
+            <tr><td><strong>Deployment Relationship</strong></td><td>Nesting, or dashed arrow <code>&laquo;deploy&raquo;</code></td><td>Shows that an artifact is installed on a node.</td><td>shop.war → Tomcat</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Network protocols used as path labels</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Protocol</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td class="mono">HTTP</td><td>Web communication between browser/app and server, not encrypted.</td></tr>
+            <tr><td class="mono">HTTPS</td><td>HTTP secured with TLS/SSL; the standard for apps and payments.</td></tr>
+            <tr><td class="mono">JDBC</td><td>Java Database Connectivity: how a Java application sends SQL to a database server.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="note">Two ways to show deployment: <strong>nested</strong> (artifact drawn inside the node) or <strong>explicit</strong> (dashed arrow with <code>&laquo;deploy&raquo;</code> from artifact to node). The diagram below uses both.</p>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>📊 Advantages &amp; Limitations</summary>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="adv">✅ Advantages</th><th class="lim">⚠ Limitations</th></tr></thead>
+          <tbody><tr>
+            <td><ul>
+              <li>Visualizes the system's infrastructure.</li>
+              <li>Shows hardware and software distribution.</li>
+              <li>Helps identify network bottlenecks.</li>
+              <li>Improves communication between development and operations teams.</li>
+            </ul></td>
+            <td><ul>
+              <li>Represents only a static infrastructure view.</li>
+              <li>Does not show detailed runtime behavior.</li>
+              <li>Does not include every network configuration.</li>
+              <li>Requires updates when infrastructure changes.</li>
+            </ul></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>🧩 Diagram Visualization <span class="hint">Client – Application Server – Database Server</span></summary>
+    <div class="panel-body">
+      <div class="viewer" data-title="deployment-diagram-generic">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Deployment Diagram – Three-tier web system</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+            <button data-fs aria-label="Full screen">⛶</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target" id="svg-deploy-generic"></div></div>
+      </div>
+      <h4>How to read it</h4>
+      <ul>
+        <li><strong>Client Device</strong> (<code>&laquo;device&raquo;</code>) hosts the <strong>Web Browser</strong> execution environment, which runs the artifact <code>web-ui.js</code> (nested = deployed).</li>
+        <li><strong>Application Server</strong> hosts <strong>Apache Tomcat 10</strong>, which runs the artifact <code>shop.war</code>.</li>
+        <li><strong>Database Server</strong> hosts the <strong>MySQL 8 DBMS</strong>. The artifact <code>shop_schema.sql</code> is deployed with a dashed <code>&laquo;deploy&raquo;</code> arrow.</li>
+        <li>The <strong>HTTPS</strong> path links client and application server; the <strong>JDBC</strong> path links application server and database server.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>🌍 Real-Life Example <span class="hint">Online Food Delivery System</span></summary>
+    <div class="panel-body">
+      <h3>Online Food Delivery System</h3>
+      <p>A customer orders food using a mobile application. The order travels to a cloud server running in a Docker container, and is finally stored in a PostgreSQL database.</p>
+      <div class="viewer" data-title="deployment-diagram-food-delivery">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Deployment Diagram – Online Food Delivery</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+            <button data-fs aria-label="Full screen">⛶</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target" id="svg-deploy-food"></div></div>
+      </div>
+
+      <h4>Order flow (numbered circles in the diagram)</h4>
+      <ol class="steps">
+        <li>The customer taps <em>Place Order</em>. The mobile app sends a <code>POST /api/orders</code> request (JSON) over <strong>HTTPS</strong>.</li>
+        <li>Inside the Docker container the <strong>Order Management Service</strong> validates the request, checks the menu and calculates the total.</li>
+        <li>The service saves the order into PostgreSQL with an SQL <code>INSERT</code> sent through <strong>JDBC</strong>.</li>
+        <li>PostgreSQL confirms, and the service returns an "Order confirmed" response to the app over the same HTTPS path.</li>
+      </ol>
+
+      <h4>Each node and path explained</h4>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Element</th><th>Type</th><th>Role</th></tr></thead>
+          <tbody>
+            <tr><td>Customer Smartphone</td><td>&laquo;device&raquo;</td><td>The customer's physical phone.</td></tr>
+            <tr><td>Mobile OS (Android / iOS)</td><td>&laquo;execution environment&raquo;</td><td>Runs the installed app.</td></tr>
+            <tr><td>FoodDeliveryApp.apk</td><td>&laquo;artifact&raquo;</td><td>The customer mobile application.</td></tr>
+            <tr><td>Cloud Application Server</td><td>&laquo;node&raquo;</td><td>Virtual machine in the cloud that hosts the back end.</td></tr>
+            <tr><td>Docker Container</td><td>&laquo;execution environment&raquo;</td><td>Isolated runtime that packages the service and its dependencies.</td></tr>
+            <tr><td>order-service.jar</td><td>&laquo;artifact&raquo;</td><td>The Order Management Service.</td></tr>
+            <tr><td>Database Server</td><td>&laquo;device&raquo;</td><td>Dedicated machine for data storage.</td></tr>
+            <tr><td>PostgreSQL 15</td><td>&laquo;execution environment&raquo;</td><td>The DBMS that runs the database.</td></tr>
+            <tr><td>food_delivery_db</td><td>&laquo;artifact&raquo;</td><td>The database holding order tables and data.</td></tr>
+            <tr><td>Smartphone – Cloud Server</td><td>Communication path</td><td>HTTPS (encrypted REST calls).</td></tr>
+            <tr><td>Cloud Server – Database Server</td><td>Communication path</td><td>JDBC (SQL statements).</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================== OBJECT DIAGRAM ====================================================== -->
+<section id="tab-object" class="tab-panel" role="tabpanel" aria-labelledby="t-object" hidden>
+  <div class="panel-tools">
+    <button class="btn-small" data-expand="all">Expand all</button>
+    <button class="btn-small" data-expand="none">Collapse all</button>
+  </div>
+
+  <details class="panel" open>
+    <summary>📖 Theory <span class="hint">What is an Object Diagram?</span></summary>
+    <div class="panel-body">
+      <h3>What is an Object Diagram?</h3>
+      <p>A <strong>UML Object Diagram</strong> is a <em>snapshot</em> of a running system. It shows actual <strong>instances</strong> of classes, the <strong>values</strong> stored in their attributes, and the <strong>links</strong> between them at one specific moment during program execution.</p>
+      <p><strong>Purpose:</strong> to illustrate a class diagram with concrete data, to explain a tricky structure, and to check that the class diagram really allows the situations we expect.</p>
+      <div class="callout">💡 <strong>Analogy:</strong> a Class Diagram is the <em>recipe</em>; an Object Diagram is a <em>photo of one cooked dish</em>.</div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>⚙ How It Works <span class="hint">Instances, slots, links, notation</span></summary>
+    <div class="panel-body">
+      <h3>Step by step</h3>
+      <ol class="steps">
+        <li>Pick a <strong>moment in time</strong> (a scenario) to illustrate.</li>
+        <li>Create an <strong>object</strong> for each instance that exists at that moment.</li>
+        <li>Write its header as <code>objectName : ClassName</code>, <u>underlined</u>.</li>
+        <li>Fill the <strong>attribute slots</strong> with concrete values (<code>name = "Nadia"</code>).</li>
+        <li>Draw <strong>links</strong> between objects; each link is an instance of an association.</li>
+      </ol>
+
+      <h3>Components</h3>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Component</th><th>Description</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Object / Instance</strong></td><td>One concrete thing created from a class (a particular customer).</td></tr>
+            <tr><td><strong>Object Name</strong></td><td>Identifier of the instance, e.g. <code>customer1</code>. Can be omitted for anonymous objects (<code>: Customer</code>).</td></tr>
+            <tr><td><strong>Class Name</strong></td><td>The type the object belongs to, written after the colon.</td></tr>
+            <tr><td><strong>Attribute Slots</strong></td><td>The attribute names listed inside the object box.</td></tr>
+            <tr><td><strong>Attribute Values</strong></td><td>The concrete data in each slot: <code>balance = 420.00</code>.</td></tr>
+            <tr><td><strong>Links</strong></td><td>Lines between objects; they carry the association name but no multiplicity.</td></tr>
+            <tr><td><strong>Instance Notation</strong></td><td><code><u>objectName : ClassName</u></code> (the whole header is underlined).</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Class Diagram vs Object Diagram</h3>
+      <div class="viewer" data-title="class-vs-object">
+        <div class="viewer-bar">
+          <span class="viewer-title">The same idea: a class and one of its instances</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target" id="svg-class-vs-object"></div></div>
+      </div>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Aspect</th><th>Class Diagram</th><th>Object Diagram</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Shows</strong></td><td>Types (blueprints)</td><td>Instances (real objects)</td></tr>
+            <tr><td><strong>Header</strong></td><td>Class name, bold</td><td><u>objectName : ClassName</u>, underlined</td></tr>
+            <tr><td><strong>Compartments</strong></td><td>Name, attributes, operations</td><td>Name and attribute slots only</td></tr>
+            <tr><td><strong>Attributes</strong></td><td><code>name : String</code> (type)</td><td><code>name = "Nadia"</code> (value)</td></tr>
+            <tr><td><strong>Methods</strong></td><td>Shown</td><td>Not shown</td></tr>
+            <tr><td><strong>Connections</strong></td><td>Associations with multiplicity, inheritance …</td><td>Links without multiplicity</td></tr>
+            <tr><td><strong>Time</strong></td><td>General, always valid design</td><td>One moment only</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>📊 Advantages &amp; Limitations</summary>
+    <div class="panel-body">
+      <div class="table-wrap">
+        <table class="compare-table">
+          <thead><tr><th class="adv">✅ Advantages</th><th class="lim">⚠ Limitations</th></tr></thead>
+          <tbody><tr>
+            <td><ul>
+              <li>Shows actual object instances.</li>
+              <li>Helps understand runtime object relationships.</li>
+              <li>Supports debugging and testing.</li>
+              <li>Validates class diagram structures.</li>
+            </ul></td>
+            <td><ul>
+              <li>Represents only one moment in time.</li>
+              <li>Large object diagrams can become complicated.</li>
+              <li>Does not show methods or object behavior.</li>
+              <li>May be unnecessary for simple systems.</li>
+            </ul></td>
+          </tr></tbody>
+        </table>
+      </div>
+    </div>
+  </details>
+
+  <details class="panel" open>
+    <summary>🧩 Diagram Visualization <span class="hint">Students, a course and a teacher</span></summary>
+    <div class="panel-body">
+      <div class="viewer" data-title="object-diagram-university">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Object Diagram – A course enrollment snapshot</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+            <button data-fs aria-label="Full screen">⛶</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target" id="svg-object-generic"></div></div>
+      </div>
+      <h4>How to read it</h4>
+      <ul>
+        <li>Each box is one <strong>object</strong>; the underlined header is <code>name : Class</code>.</li>
+        <li>Below the header are <strong>slots</strong> holding real values (strings in quotes).</li>
+        <li><code>rafi</code> and <code>nusrat</code> are two different instances of the same class <code>Student</code>; both are linked to the single Course object <code>ict301</code>.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="panel">
+    <summary>🌍 Real-Life Example <span class="hint">Bank Account and Transaction System</span></summary>
+    <div class="panel-body">
+      <h3>Bank Account and Transaction System</h3>
+      <p>The snapshot below shows customer Nadia Rahman, her checking account, and the two transactions that led to the account's current balance.</p>
+      <div class="viewer" data-title="object-diagram-bank">
+        <div class="viewer-bar">
+          <span class="viewer-title">UML Object Diagram – Bank Account snapshot</span>
+          <span class="viewer-actions">
+            <button data-zoom="out" aria-label="Zoom out">−</button>
+            <button data-zoom="reset" aria-label="Reset zoom">100%</button>
+            <button data-zoom="in" aria-label="Zoom in">+</button>
+            <button data-fs aria-label="Full screen">⛶</button>
+          </span>
+        </div>
+        <div class="viewer-scroll"><div class="zoom-target" id="svg-object-bank"></div></div>
+      </div>
+
+      <h4>Objects and links</h4>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Object</th><th>Slots</th></tr></thead>
+          <tbody>
+            <tr><td><code>customer1 : Customer</code></td><td>name = "Nadia Rahman", customerId = "CUST-104"</td></tr>
+            <tr><td><code>checkingAcct : BankAccount</code></td><td>accountNumber = "CHK-8821", balance = 420.00, currency = "BDT"</td></tr>
+            <tr><td><code>tx1 : Transaction</code></td><td>txId = "TX-501", amount = +500.00, type = "Deposit"</td></tr>
+            <tr><td><code>tx2 : Transaction</code></td><td>txId = "TX-502", amount = -80.00, type = "Grocery"</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <ul>
+        <li><strong>customer1 — owns — checkingAcct:</strong> Nadia owns this account.</li>
+        <li><strong>checkingAcct — records — tx1 / tx2:</strong> the account has these two transactions in its history.</li>
+      </ul>
+
+      <h4>How the balance becomes BDT 420.00</h4>
+      <p>Assuming the account started with a balance of 0.00, each transaction's signed <code>amount</code> is added to the balance: a deposit is positive, a withdrawal or payment is negative.</p>
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Step</th><th>Transaction</th><th>Calculation</th><th>Balance (BDT)</th></tr></thead>
+          <tbody>
+            <tr><td>0</td><td>Account opened</td><td>—</td><td class="mono">0.00</td></tr>
+            <tr><td>1</td><td>tx1 – Deposit</td><td class="mono">0.00 + 500.00</td><td class="mono">500.00</td></tr>
+            <tr><td>2</td><td>tx2 – Grocery (withdrawal)</td><td class="mono">500.00 − 80.00</td><td class="mono"><strong>420.00</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="stepper" id="balance-stepper">
+        <strong>Try it:</strong>
+        <button class="btn-small" data-step="prev">◀ Previous</button>
+        <button class="btn-small" data-step="next">Next ▶</button>
+        <span id="step-text" class="step-text"></span>
+      </div>
+      <p class="note">The stepper updates the <code>balance</code> slot in the diagram above, to show how the object's state changes over time. An object diagram itself shows only one of these moments.</p>
+    </div>
+  </details>
+</section>
+
+<!-- ====================================================== QUICK COMPARISON ====================================================== -->
+<section class="compare-all">
+  <h2>Quick Comparison of the Three Diagrams</h2>
+  <div class="table-wrap">
+    <table class="data-table">
+      <thead><tr><th></th><th>Class Diagram</th><th>Deployment Diagram</th><th>Object Diagram</th></tr></thead>
+      <tbody>
+        <tr><td><strong>Main question</strong></td><td>What classes exist and how are they related?</td><td>Where does the software run and how do machines connect?</td><td>What does the system look like at one moment?</td></tr>
+        <tr><td><strong>Main elements</strong></td><td>Classes, attributes, operations, relationships</td><td>Nodes, execution environments, artifacts, paths</td><td>Objects, slots, values, links</td></tr>
+        <tr><td><strong>Level</strong></td><td>Design (types)</td><td>Physical / virtual infrastructure</td><td>Instances (runtime snapshot)</td></tr>
+        <tr><td><strong>Example here</strong></td><td>Online Bookstore</td><td>Online Food Delivery</td><td>Bank Account &amp; Transactions</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p>UML Structural Diagrams &middot; Department of ICT, Mawlana Bhashani Science and Technology University (MBSTU)</p>
+    <p class="small">Educational use. Class diagrams are rendered with Mermaid.js; deployment and object diagrams are drawn as SVG.</p>
+  </div>
+</footer>
+
+</body>
+</html>
